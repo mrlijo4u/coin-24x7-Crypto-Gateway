@@ -1,0 +1,1016 @@
+Introduction
+
+       
+
+        
+     
+       
+         Overview 
+         Gateway v1 
+       
+      
+           
+            coin24x7 is a USDT BEP20 payment gateway for websites and apps.
+            It supports deposit address generation, payment tracking, withdrawal record creation,
+            webhook notifications, and secure request signing.
+           
+
+           
+            
+     
+       Base URL 
+       https://coin24x7.com/api/v1/ 
+     
+  
+            
+     
+       Network 
+       USDT on BEP20 only 
+     
+  
+            
+     
+       Integration 
+       Server-to-server API with signed requests 
+     
+  
+            
+     
+       Languages 
+       PHP, Node.js, Python, Java, Go, and more 
+     
+  
+           
+        
+     
+  
+
+        
+     
+       
+         Gateway Flow 
+        
+       
+      
+           
+            
+     
+       1 
+       
+         Create deposit address 
+         Client requests a deposit address for receiving USDT BEP20 payments. 
+       
+     
+  
+            
+     
+       2 
+       
+         Customer sends payment 
+         User sends USDT to the provided address on the BEP20 network. 
+       
+     
+  
+            
+     
+       3 
+       
+         Blockchain confirmation 
+         Gateway detects and confirms the transaction after validation. 
+       
+     
+  
+            
+     
+       4 
+       
+         Webhook sent 
+         Deposit callbacks use deposit.detected/status detected after the confirmation gate; withdrawal callbacks use withdraw.completed/status completed after payout confirmation. 
+       
+     
+  
+            
+     
+       5 
+       
+         Withdraw requests 
+         Clients create withdrawal records which are processed by the gateway. The withdrawal report returns the gateway's recorded status. 
+       
+     
+  
+           
+        
+     
+  
+
+        
+     
+       
+         Integration Flow 
+        
+       
+      
+           
+            Use your backend to call the gateway and update your own application records:
+              
+             Deposit:  create an address, check payment status, and process the signed  deposit.detected  webhook idempotently.
+             
+             Withdrawal:  submit the request, save its  withdraw_id , then use the report API or signed  withdraw.completed  webhook to update status.
+           
+            
+           View code examples 
+        
+     
+  
+
+       
+    
+
+Authentication
+
+       
+
+        
+     
+       
+         Required Headers 
+         Security 
+       
+      
+           All protected requests must include these headers. 
+          
+     
+       Copy 
+       X-API-KEY: your_key
+X-SIGNATURE: HMAC_SHA256(body, secret)
+Content-Type: application/json 
+     
+  
+        
+     
+  
+
+        
+     
+       
+         Signature Logic 
+        
+       
+      
+           
+            Signature must be generated using the raw JSON request body and your API secret.
+            The server compares your signature before accepting the request.
+           
+          
+     
+       Copy 
+       Signature = HMAC_SHA256(request_body, API_SECRET)
+
+Example request body:
+{"address":"0x123","amount":10} 
+     
+  
+        
+     
+  
+
+        
+     
+       
+         Example Signature Code 
+        
+       
+      
+           
+             
+               JavaScript 
+              
+     
+       Copy 
+       const crypto = require("crypto");
+
+const body = JSON.stringify({
+  address: "0x123",
+  amount: 10
+});
+
+const signature = crypto
+  .createHmac("sha256", API_SECRET)
+  .update(body)
+  .digest("hex");
+
+console.log(signature); 
+     
+  
+             
+
+             
+               PHP 
+              
+     
+       Copy 
+       $body = json_encode([
+  "address" => "0x123",
+  "amount" => 10
+]);
+
+$signature = hash_hmac("sha256", $body, $apiSecret);
+echo $signature; 
+     
+  
+             
+           
+        
+     
+  
+
+       
+    
+
+Wallet System
+
+       
+        
+     
+       
+         Wallet Architecture 
+         Operations 
+       
+      
+           coin24x7 uses separate wallet roles for safer accounting and cleaner fund movement. 
+           
+            
+     
+       Main Wallet 
+       Platform-managed collection wallet. 
+     
+  
+            
+     
+       Withdraw Wallet 
+       Used by the gateway payout process. 
+     
+  
+           
+        
+     
+  
+       
+    
+
+Status Codes
+
+       
+
+        
+     
+       
+         Payment Status 
+        
+       
+      
+          
+     
+       
+     
+       Status  Meaning 
+     
+   
+       
+     
+       pending  Waiting for blockchain confirmation 
+     
+  
+     
+       confirmed  Transaction confirmed and credited 
+     
+  
+     
+       failed  Invalid transaction, wrong network, or rejected 
+     
+  
+     
+       expired  Payment window ended before valid payment 
+     
+   
+     
+  
+        
+     
+  
+
+        
+     
+       
+         Withdrawal Status 
+        
+       
+      
+          
+     
+       
+     
+       Status  Meaning 
+     
+   
+       
+     
+       pending  Withdrawal record created 
+     
+  
+     
+       processing  Payout is being sent 
+     
+  
+     
+       confirmed  Withdrawal completed successfully and broadcast to the network 
+     
+  
+     
+       rejected  Rejected due to balance, address, or admin action 
+     
+   
+     
+  
+        
+     
+  
+
+       
+    
+
+Errors
+
+       
+        
+     
+       
+         Standard Error Response 
+         Responses 
+       
+      
+          
+     
+       Copy 
+       {
+  "status": "error",
+  "message": "Invalid signature"
+} 
+     
+  
+        
+     
+  
+       
+    
+
+Create Address
+
+       
+        
+     
+       
+         Endpoint 
+         Endpoint 
+       
+      
+          
+     
+       POST 
+       /create-address 
+     
+  
+           Creates or returns the active deposit wallet for the authenticated client. 
+        
+     
+  
+        
+     
+       
+         Request Body 
+        
+       
+      
+     
+       Copy 
+       {} 
+     
+  
+     
+  
+        
+     
+       
+         Success Response 
+        
+       
+      
+          
+     
+       Copy 
+       {
+  "status": "success",
+  "address": "0xDepositWalletAddress",
+  "reused": true
+} 
+     
+  
+        
+     
+  
+       
+    
+
+Check Payment
+
+       
+        
+     
+       
+         Endpoint 
+         Endpoint 
+       
+      
+          
+     
+       GET 
+       /check-payment?address=0x123 
+     
+  
+           Returns payment history for a deposit address belonging to the authenticated client. 
+        
+     
+  
+        
+     
+       
+         Success Response 
+        
+       
+      
+          
+     
+       Copy 
+       {
+  "status": "success",
+  "address": "0x123",
+  "count": 1,
+  "data": [
+    {
+      "txhash": "0xabc",
+      "amount": "1.00000000",
+      "fee": "<gateway-provided>",
+      "net": "<gateway-provided>",
+      "status": "confirmed",
+      "created_at": "2026-04-11 09:47:17"
+    }
+  ]
+} 
+     
+  
+        
+     
+  
+       
+    
+
+Withdraw
+
+       
+        
+     
+       
+         Endpoint 
+         Endpoint 
+       
+      
+          
+     
+       POST 
+       /withdraw 
+     
+  
+           Creates a withdrawal request record. 
+        
+     
+  
+        
+     
+       
+         Request Body 
+        
+       
+      
+     
+       Copy 
+       {
+  "address": "0xUserWallet",
+  "amount": 10
+} 
+     
+  
+     
+  
+        
+     
+       
+         Response 
+        
+       
+      
+          
+     
+       Copy 
+       {
+  "status": "success",
+  "message": "Withdrawal request created",
+  "withdraw_id": 12,
+  "send_amount": "<gateway-provided>",
+  "fee": "<gateway-provided>",
+  "total_debit": "<gateway-provided>",
+  "transaction_status": "pending"
+} 
+     
+  
+        
+     
+  
+       
+    
+
+Withdraw Report
+
+       
+
+        
+     
+       
+         Endpoint 
+         Endpoint 
+       
+      
+          
+     
+       GET 
+       /api/v1/withdraw-report.php?address=0x123 
+     
+  
+           Returns withdrawal history for a wallet address belonging to the authenticated client. 
+        
+     
+  
+
+        
+     
+       
+         Signature Note 
+        
+       
+      
+           
+            For this GET request, generate the signature using the query string.  
+            Example query string: 
+             address=0x123   
+            Signature = HMAC_SHA256(query_string, API_SECRET)
+           
+        
+     
+  
+
+        
+     
+       
+         Success Response 
+        
+       
+      
+          
+     
+       Copy 
+       {
+  "status": "success",
+  "address": "0x123",
+  "count": 2,
+  "summary": {
+    "total_amount": "110.00000000",
+    "total_fee": "<gateway-provided>",
+    "total_debit": "<gateway-provided>"
+  },
+  "data": [
+    {
+      "id": 12,
+      "amount": "50.00000000",
+      "fee": "<gateway-provided>",
+      "total_debit": "<gateway-provided>",
+      "status": "confirmed",
+      "txhash": "0xabc...",
+      "created_at": "2026-04-22 18:30:00"
+    }
+  ]
+} 
+     
+  
+        
+     
+  
+
+        
+     
+       
+         Example cURL 
+        
+       
+      
+          
+     
+       Copy 
+       curl "https://coin24x7.com/api/v1/withdraw-report.php?address=0x123" \
+-H "X-API-KEY: your_key" \
+-H "X-SIGNATURE: your_signature" 
+     
+  
+        
+     
+  
+
+        
+     
+       
+         Sorting 
+        
+       
+      
+           
+            Latest withdrawals are returned first.
+           
+        
+     
+  
+
+        
+     
+       
+         Notes 
+        
+       
+      
+           
+            - Returns all withdrawals for the given wallet address 
+            - Includes summary totals and transaction rows 
+            - Status  confirmed  means successful blockchain transfer
+           
+        
+     
+  
+
+       
+    
+
+Webhooks
+
+       
+        
+     
+       
+         Configure callback URLs 
+         Client settings 
+       
+      
+           Set these HTTPS URLs in the client record. The gateway uses the event-specific URL when present, then falls back to the shared webhook URL. 
+           
+            
+     
+       Deposit 
+       api_clients.webhook_deposit 
+     
+  
+            
+     
+       Withdrawal 
+       api_clients.webhook_withdraw 
+     
+  
+            
+     
+       Fallback 
+       api_clients.webhook_url 
+     
+  
+           
+           Use a final HTTPS URL that responds directly. Webhook POST requests do not follow redirects. Keep the client API secret private. 
+        
+     
+  
+
+        
+     
+       
+         Headers and signature 
+         HMAC-SHA256 
+       
+      
+          
+     
+       
+     
+       Header  Value 
+     
+   
+       
+     
+       Content-Type  application/json 
+     
+  
+     
+       X-API-KEY  Client API key; required for delivery 
+     
+  
+     
+       X-SIGNATURE  Lowercase hex HMAC-SHA256 of the exact JSON request body using the client API secret; required for delivery 
+     
+   
+     
+  
+           Configure both the client API key and API secret. Verify the signature against the raw request body before parsing or re-encoding JSON. Compare signatures in constant time and reject invalid signatures. The sender waits up to 20 seconds for the callback response. 
+          
+     
+       Copy 
+       const expected = crypto.createHmac("sha256", API_SECRET)
+  .update(rawRequestBody)
+  .digest("hex");
+const received = Buffer.from(receivedSignature || "", "hex");
+const expectedBytes = Buffer.from(expected, "hex");
+const valid = received.length === expectedBytes.length &&
+  crypto.timingSafeEqual(received, expectedBytes); 
+     
+  
+        
+     
+  
+
+        
+     
+       
+         Deposit webhook 
+         deposit.detected 
+       
+      
+           The listener emits this after the transaction passes its block-confirmation gate (default: 3 confirmations). The current payload uses  deposit.detected  and status  detected ; these are the exact event values clients receive. 
+          
+     
+       Copy 
+       {
+  "event_id": "deposit:123:0x...",
+  "event": "deposit.detected",
+  "txhash": "0x...",
+  "from": "0x...",
+  "to": "0x...",
+  "amount": "25.000000000000000000",
+  "currency": "USDT",
+  "network": "BEP20",
+  "client_id": 123,
+  "wallet_id": 123,
+  "transaction_id": 456,
+  "wallet_address": "0x...",
+  "status": "detected",
+  "block_number": 123456789,
+  "timestamp": "2026-10-04T15:00:00.000Z"
+} 
+     
+  
+           Use  event_id  as the idempotency key; the transaction hash is also available. The sender makes up to three attempts for network errors and HTTP 408, 425, 429, or 5xx responses, with 1- and 2-second delays. Other 3xx/4xx responses are not retried. The final delivery result is stored in the gateway transactions table; no background retry queue is used. 
+        
+     
+  
+
+        
+     
+       
+         Withdrawal webhook 
+         withdraw.completed 
+       
+      
+           The sender emits this after payout processing is confirmed. The current payload uses event and status  withdraw.completed  /  completed . 
+          
+     
+       Copy 
+       {
+  "event_id": "withdraw:123:789",
+  "event": "withdraw.completed",
+  "withdraw_id": 789,
+  "client_id": 123,
+  "from_wallet": "0x...",
+  "address": "0x...",
+  "txhash": "0x...",
+  "fee_txhash": "0x...",
+  "gas_txhash": null,
+  "amount": "25.00000000",
+  "fee": "<gateway-provided>",
+  "total_debit": "<gateway-provided>",
+  "currency": "USDT",
+  "network": "BEP20",
+  "status": "completed",
+  "timestamp": "2026-10-04T15:00:00.000Z"
+} 
+     
+  
+           Use  event_id  as the idempotency key;  withdraw_id  is the gateway withdrawal record ID. The sender makes up to three attempts for network errors and HTTP 408, 425, 429, or 5xx responses, with 1- and 2-second delays. Other 3xx/4xx responses are not retried. Final failures are written to the worker log and trigger a Telegram alert; no background retry queue is used. 
+        
+     
+  
+
+        
+     
+       
+         Client handling 
+         Receiver checklist 
+       
+      
+           
+             Read the raw request body and verify  X-SIGNATURE . 
+             Check that the event belongs to your API key and process it idempotently. 
+             Return HTTP  200  or another  2xx  response promptly after accepting it. 
+             For ambiguous or missed events, reconcile using the authenticated payment or withdrawal report API. 
+           
+           The senders retry transient failures up to three times, but do not queue a later retry after all attempts fail. Configure callback URLs and credentials before processing events. 
+        
+     
+  
+
+        
+     
+       
+         Download client examples 
+         Examples 
+       
+      
+           Download integration examples to adapt for your server. 
+           
+             Download PHP Client 
+             Download Multi-Platform Examples 
+           
+           The multi-platform package includes PHP, Node.js, Python, Go, Java, C#/.NET, Ruby, Classic ASP bridge examples, and a Postman collection. 
+        
+     
+  
+       
+    
+
+Code Examples
+
+       
+        
+     
+       
+         Before you start 
+         Server-side only 
+       
+      
+           Use these examples only from your server. Set the gateway URL and credentials in your server environment, then use the matching client from the downloadable integration package. 
+          
+     
+       Copy 
+       GATEWAY_BASE_URL=https://coin24x7.com/api/v1
+GATEWAY_API_KEY=your_api_key
+GATEWAY_API_SECRET=your_api_secret 
+     
+  
+           Never put the API secret in browser code, a mobile app, or a public repository. Replace sample values with your deployed API URL and keep credentials in your server configuration. 
+        
+     
+  
+
+        
+     
+       
+         PHP 
+        
+       
+       Load the PHP client and check a saved deposit address. 
+     
+       Copy 
+       $gateway = require '/private/Gateway_Multi_Platform/php/bootstrap.php';
+$result = $gateway->checkPayment($savedDepositAddress); 
+     
+  
+     
+  
+        
+     
+       
+         Node.js 
+        
+       
+       For Express, NestJS, or a server route. 
+     
+       Copy 
+       import { GatewayClient } from './gateway-client.mjs';
+const gateway = new GatewayClient({
+  baseUrl: process.env.GATEWAY_BASE_URL,
+  apiKey: process.env.GATEWAY_API_KEY,
+  apiSecret: process.env.GATEWAY_API_SECRET,
+});
+const result = await gateway.checkPayment(savedDepositAddress); 
+     
+  
+     
+  
+        
+     
+       
+         Python 
+        
+       
+       For Django, Flask, FastAPI, or a worker. 
+     
+       Copy 
+       import os
+from gateway_client import GatewayClient
+
+gateway = GatewayClient(
+    os.environ['GATEWAY_BASE_URL'],
+    os.environ['GATEWAY_API_KEY'],
+    os.environ['GATEWAY_API_SECRET'],
+)
+result = gateway.check_payment(saved_deposit_address) 
+     
+  
+     
+  
+        
+     
+       
+         Java 
+        
+       
+       For Spring Boot and other Java backends. 
+     
+       Copy 
+       GatewayClient gateway = new GatewayClient(
+    System.getenv("GATEWAY_BASE_URL"),
+    System.getenv("GATEWAY_API_KEY"),
+    System.getenv("GATEWAY_API_SECRET"));
+JsonNode result = gateway.checkPayment(savedDepositAddress); 
+     
+  
+     
+  
+        
+     
+       
+         Go 
+        
+       
+       Call the client from your server handler or worker. 
+     
+       Copy 
+       gatewayClient, err := gateway.New(
+    os.Getenv("GATEWAY_BASE_URL"),
+    os.Getenv("GATEWAY_API_KEY"),
+    os.Getenv("GATEWAY_API_SECRET"),
+)
+if err != nil { return err }
+result, err := gatewayClient.CheckPayment(ctx, savedDepositAddress)
+if err != nil { return err } 
+     
+  
+     
+  
+        
+     
+       
+         C# / .NET 
+        
+       
+       For ASP.NET Core and .NET backend services. 
+     
+       Copy 
+       var gateway = new MrCripto.GatewayClient(
+    Environment.GetEnvironmentVariable("GATEWAY_BASE_URL"),
+    Environment.GetEnvironmentVariable("GATEWAY_API_KEY"),
+    Environment.GetEnvironmentVariable("GATEWAY_API_SECRET"));
+string json = await gateway.CheckPaymentAsync(savedDepositAddress); 
+     
+  
+     
+  
+
+        
+     
+       
+         Downloads 
+         Copy and adapt 
+       
+      
+           Get the complete clients, setup notes, and additional examples for seven languages and platforms. 
+           
+             Download all examples 
+             Download PHP client 
+           
+           Examples require server-side setup. Follow the README in the package and test with your gateway environment before enabling live actions. 
+        
+     
+  
+       
+    
+
