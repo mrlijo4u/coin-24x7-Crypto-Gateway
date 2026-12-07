@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>coin24x7 API Docs</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">C</div>
+        <div>
+          <h2>coin24x7</h2>
+          <p>API Documentation</p>
+        </div>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Getting Started</div>
+        <a class="nav-link active" data-page="intro" onclick="loadPage('intro', this)">Introduction</a>
+        <a class="nav-link" data-page="auth" onclick="loadPage('auth', this)">Authentication</a>
+        <a class="nav-link" data-page="wallet" onclick="loadPage('wallet', this)">Wallet System</a>
+        <a class="nav-link" data-page="status" onclick="loadPage('status', this)">Status Codes</a>
+        <a class="nav-link" data-page="errors" onclick="loadPage('errors', this)">Errors</a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Endpoints</div>
+        <a class="nav-link" data-page="create" onclick="loadPage('create', this)">Create Address</a>
+        <a class="nav-link" data-page="check" onclick="loadPage('check', this)">Check Payment</a>
+        <a class="nav-link" data-page="withdraw" onclick="loadPage('withdraw', this)">Withdraw</a>
+        <a class="nav-link" data-page="withdraw-report" onclick="loadPage('withdraw-report', this)">Withdraw Report</a>
+        <a class="nav-link" data-page="webhook" onclick="loadPage('webhook', this)">Webhook</a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Developer Guides</div>
+        <a class="nav-link" data-page="examples" onclick="loadPage('examples', this)">Code Examples</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="status-badge">
+          <span class="dot"></span>
+          Production Ready
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">coin24x7 API Docs</h1>
+          <p id="pageDesc">USDT BEP20 Payment Gateway Developer Documentation</p>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="ghost-btn home-btn" href="/" aria-label="Go to coin24x7 home">Home</a>
+          <button class="ghost-btn" onclick="toggleTheme()">Toggle Theme</button>
+          <a class="primary-btn" href="javascript:void(0)"
+            onclick="loadPage('create', document.querySelector('[data-page=create]'))">Quick Start</a>
+        </div>
+      </header>
+
+      <section class="hero-card">
+        <div class="hero-left">
+          <span class="pill">Gateway v1</span>
+          <h2>Modern developer docs for your USDT BEP20 gateway</h2>
+          <p>
+            Generate deposit addresses, check payments, create withdrawal records,
+            receive webhooks, and manage secure client integrations with signature verification.
+          </p>
+
+          <div class="hero-stats">
+            <div class="mini-stat">
+              <strong>USDT</strong>
+              <span>BEP20</span>
+            </div>
+            <div class="mini-stat">
+              <strong>5+ Languages</strong>
+              <span>Server-side examples</span>
+            </div>
+            <div class="mini-stat">
+              <strong>HMAC SHA256</strong>
+              <span>Request Signing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="glass-card">
+            <div class="glass-label">Base URL</div>
+            <code>https://coin24x7.com/api/v1/</code>
+          </div>
+          <div class="glass-card">
+            <div class="glass-label">Auth Headers</div>
+            <code>X-API-KEY / X-SIGNATURE</code>
+          </div>
+        </div>
+      </section>
+
+      <section id="content" class="content-area"></section>
+    </main>
+  </div>
+
+  <script src="app.js?v=3"></script>
+</body>
+
+</html>
