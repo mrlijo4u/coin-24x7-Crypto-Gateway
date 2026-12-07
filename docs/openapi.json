@@ -1,0 +1,127 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Coin24x7 Crypto Gateway",
+    "version": "1.0.0-draft",
+    "description": "Derived from public documentation; not verified against production backend. USDT BEP20 only. Sign exact raw JSON for POST, query string for withdrawal report. Confirm check-payment signing before use."
+  },
+  "servers": [
+    {
+      "url": "https://coin24x7.com/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "ApiKey": [],
+      "Signature": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-KEY"
+      },
+      "Signature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-SIGNATURE"
+      }
+    }
+  },
+  "paths": {
+    "/create-address": {
+      "post": {
+        "summary": "Create or reuse deposit address",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Gateway response; see public documentation"
+          }
+        }
+      }
+    },
+    "/check-payment": {
+      "get": {
+        "summary": "Payment history; GET signing input requires backend verification",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Gateway response; see public documentation"
+          }
+        }
+      }
+    },
+    "/withdraw": {
+      "post": {
+        "summary": "Create withdrawal request",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "address",
+                  "amount"
+                ],
+                "properties": {
+                  "address": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "default": {
+            "description": "Gateway response; see public documentation"
+          }
+        }
+      }
+    },
+    "/withdraw-report.php": {
+      "get": {
+        "summary": "Withdrawal history; sign exact query string",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": "Gateway response; see public documentation"
+          }
+        }
+      }
+    }
+  }
+}
