@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction | Coin24x7</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">C</div>
+        <div>
+          <h2>coin24x7</h2>
+          <p>API Documentation</p>
+        </div>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Getting Started</div>
+        <a class="nav-link active" data-page="intro" href="intro.html">Introduction</a>
+        <a class="nav-link" data-page="auth" href="auth.html">Authentication</a>
+        <a class="nav-link" data-page="wallet" href="wallet.html">Wallet System</a>
+        <a class="nav-link" data-page="status" href="status.html">Status Codes</a>
+        <a class="nav-link" data-page="errors" href="errors.html">Errors</a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Endpoints</div>
+        <a class="nav-link" data-page="create" href="create.html">Create Address</a>
+        <a class="nav-link" data-page="check" href="check.html">Check Payment</a>
+        <a class="nav-link" data-page="withdraw" href="withdraw.html">Withdraw</a>
+        <a class="nav-link" data-page="withdraw-report" href="withdraw-report.html">Withdraw Report</a>
+        <a class="nav-link" data-page="webhook" href="webhook.html">Webhook</a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Developer Guides</div>
+        <a class="nav-link" data-page="examples" href="examples.html">Code Examples</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="status-badge">
+          <span class="dot"></span>
+          Production Ready
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Introduction</h1>
+          <p>Overview of coin24x7 USDT BEP20 gateway integration</p>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="ghost-btn home-btn" href="https://coin24x7.com/" aria-label="Go to coin24x7 home">Home</a>
+          <button class="ghost-btn" onclick="toggleTheme()">Toggle Theme</button>
+          <a class="primary-btn" href="create.html">Quick Start</a>
+        </div>
+      </header>
+
+      <section class="hero-card">
+        <div class="hero-left">
+          <span class="pill">Gateway v1</span>
+          <h2>Modern developer docs for your USDT BEP20 gateway</h2>
+          <p>
+            Generate deposit addresses, check payments, create withdrawal records,
+            receive webhooks, and manage secure client integrations with signature verification.
+          </p>
+
+          <div class="hero-stats">
+            <div class="mini-stat">
+              <strong>USDT</strong>
+              <span>BEP20</span>
+            </div>
+            <div class="mini-stat">
+              <strong>5+ Languages</strong>
+              <span>Server-side examples</span>
+            </div>
+            <div class="mini-stat">
+              <strong>HMAC SHA256</strong>
+              <span>Request Signing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="glass-card">
+            <div class="glass-label">Base URL</div>
+            <code>https://coin24x7.com/api/v1/</code>
+          </div>
+          <div class="glass-card">
+            <div class="glass-label">Auth Headers</div>
+            <code>X-API-KEY / X-SIGNATURE</code>
+          </div>
+        </div>
+      </section>
+
+      <section id="content" class="content-area">
+      <div class="page-grid">
+
+        
+    <div class="doc-card">
+      <div class="section-title">
+        <h2>Overview</h2>
+        <span class="tag">Gateway v1</span>
+      </div>
+      
+          <p>
+            coin24x7 is a USDT BEP20 payment gateway for websites and apps.
+            It supports deposit address generation, payment tracking, withdrawal record creation,
+            webhook notifications, and secure request signing.
+          </p>
+
+          <div class="info-grid">
+            
+    <div class="info-box">
+      <h4>Base URL</h4>
+      <code>https://coin24x7.com/api/v1/</code>
+    </div>
+  
+            
+    <div class="info-box">
+      <h4>Network</h4>
+      <p>USDT on BEP20 only</p>
+    </div>
+  
+            
+    <div class="info-box">
+      <h4>Integration</h4>
+      <p>Server-to-server API with signed requests</p>
+    </div>
+  
+            
+    <div class="info-box">
+      <h4>Languages</h4>
+      <p>PHP, Node.js, Python, Java, Go, and more</p>
+    </div>
+  
+          </div>
+        
+    </div>
+  
+
+        
+    <div class="doc-card">
+      <div class="section-title">
+        <h2>Gateway Flow</h2>
+        
+      </div>
+      
+          <div class="flow-steps">
+            
+    <div class="flow-step">
+      <div class="step-no">1</div>
+      <div class="step-content">
+        <h4>Create deposit address</h4>
+        <p>Client requests a deposit address for receiving USDT BEP20 payments.</p>
+      </div>
+    </div>
+  
+            
+    <div class="flow-step">
+      <div class="step-no">2</div>
+      <div class="step-content">
+        <h4>Customer sends payment</h4>
+        <p>User sends USDT to the provided address on the BEP20 network.</p>
+      </div>
+    </div>
+  
+            
+    <div class="flow-step">
+      <div class="step-no">3</div>
+      <div class="step-content">
+        <h4>Blockchain confirmation</h4>
+        <p>Gateway detects and confirms the transaction after validation.</p>
+      </div>
+    </div>
+  
+            
+    <div class="flow-step">
+      <div class="step-no">4</div>
+      <div class="step-content">
+        <h4>Webhook sent</h4>
+        <p>Deposit callbacks use deposit.detected/status detected after the confirmation gate; withdrawal callbacks use withdraw.completed/status completed after payout confirmation.</p>
+      </div>
+    </div>
+  
+            
+    <div class="flow-step">
+      <div class="step-no">5</div>
+      <div class="step-content">
+        <h4>Withdraw requests</h4>
+        <p>Clients create withdrawal records which are processed by the gateway. The withdrawal report returns the gateway's recorded status.</p>
+      </div>
+    </div>
+  
+          </div>
+        
+    </div>
+  
+
+        
+    <div class="doc-card">
+      <div class="section-title">
+        <h2>Integration Flow</h2>
+        
+      </div>
+      
+          <div class="notice">
+            Use your backend to call the gateway and update your own application records:
+            <br><br>
+            <strong>Deposit:</strong> create an address, check payment status, and process the signed <code>deposit.detected</code> webhook idempotently.
+            <br>
+            <strong>Withdrawal:</strong> submit the request, save its <code>withdraw_id</code>, then use the report API or signed <code>withdraw.completed</code> webhook to update status.
+          </div>
+          <div style="height:16px"></div>
+          <a class="primary-btn" href="examples.html">View code examples</a>
+        
+    </div>
+  
+
+      </div>
+    </section>
+    </main>
+  </div>
+
+  <script src="docs-ui.js"></script>
+</body>
+
+</html>
