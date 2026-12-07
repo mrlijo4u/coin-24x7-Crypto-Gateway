@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Examples | Coin24x7</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">C</div>
+        <div>
+          <h2>coin24x7</h2>
+          <p>API Documentation</p>
+        </div>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Getting Started</div>
+        <a class="nav-link active" data-page="intro" href="intro.html">Introduction</a>
+        <a class="nav-link" data-page="auth" href="auth.html">Authentication</a>
+        <a class="nav-link" data-page="wallet" href="wallet.html">Wallet System</a>
+        <a class="nav-link" data-page="status" href="status.html">Status Codes</a>
+        <a class="nav-link" data-page="errors" href="errors.html">Errors</a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Endpoints</div>
+        <a class="nav-link" data-page="create" href="create.html">Create Address</a>
+        <a class="nav-link" data-page="check" href="check.html">Check Payment</a>
+        <a class="nav-link" data-page="withdraw" href="withdraw.html">Withdraw</a>
+        <a class="nav-link" data-page="withdraw-report" href="withdraw-report.html">Withdraw Report</a>
+        <a class="nav-link" data-page="webhook" href="webhook.html">Webhook</a>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-title">Developer Guides</div>
+        <a class="nav-link" data-page="examples" href="examples.html">Code Examples</a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="status-badge">
+          <span class="dot"></span>
+          Production Ready
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Code Examples</h1>
+          <p>Copy a quick start for your backend language</p>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="ghost-btn home-btn" href="https://coin24x7.com/" aria-label="Go to coin24x7 home">Home</a>
+          <button class="ghost-btn" onclick="toggleTheme()">Toggle Theme</button>
+          <a class="primary-btn" href="create.html">Quick Start</a>
+        </div>
+      </header>
+
+      <section class="hero-card">
+        <div class="hero-left">
+          <span class="pill">Gateway v1</span>
+          <h2>Modern developer docs for your USDT BEP20 gateway</h2>
+          <p>
+            Generate deposit addresses, check payments, create withdrawal records,
+            receive webhooks, and manage secure client integrations with signature verification.
+          </p>
+
+          <div class="hero-stats">
+            <div class="mini-stat">
+              <strong>USDT</strong>
+              <span>BEP20</span>
+            </div>
+            <div class="mini-stat">
+              <strong>5+ Languages</strong>
+              <span>Server-side examples</span>
+            </div>
+            <div class="mini-stat">
+              <strong>HMAC SHA256</strong>
+              <span>Request Signing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="glass-card">
+            <div class="glass-label">Base URL</div>
+            <code>https://coin24x7.com/api/v1/</code>
+          </div>
+          <div class="glass-card">
+            <div class="glass-label">Auth Headers</div>
+            <code>X-API-KEY / X-SIGNATURE</code>
+          </div>
+        </div>
+      </section>
+
+      <section id="content" class="content-area">
+      <div class="page-grid">
+        
+    <div class="doc-card">
+      <div class="section-title">
+        <h2>Before you start</h2>
+        <span class="tag">Server-side only</span>
+      </div>
+      
+          <p>Use these examples only from your server. Set the gateway URL and credentials in your server environment, then use the matching client from the downloadable integration package.</p>
+          
+    <div class="code-box">
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      <pre>GATEWAY_BASE_URL=https://coin24x7.com/api/v1
+GATEWAY_API_KEY=your_api_key
+GATEWAY_API_SECRET=your_api_secret</pre>
+    </div>
+  
+          <div class="notice warning">Never put the API secret in browser code, a mobile app, or a public repository. Replace sample values with your deployed API URL and keep credentials in your server configuration.</div>
+        
+    </div>
+  
+
+        
+    <div class="doc-card">
+      <div class="section-title">
+        <h2>PHP</h2>
+        
+      </div>
+      <p>Load the PHP client and check a saved deposit address.</p>
+    <div class="code-box">
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      <pre>$gateway = require '/private/Gateway_Multi_Platform/php/bootstrap.php';
+$result = $gateway-&gt;checkPayment($savedDepositAddress);</pre>
+    </div>
+  
+    </div>
+  
+        
+    <div class="doc-card">
+      <div class="section-title">
+        <h2>Node.js</h2>
+        
+      </div>
+      <p>For Express, NestJS, or a server route.</p>
+    <div class="code-box">
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      <pre>import { GatewayClient } from './gateway-client.mjs';
+const gateway = new GatewayClient({
+  baseUrl: process.env.GATEWAY_BASE_URL,
+  apiKey: process.env.GATEWAY_API_KEY,
+  apiSecret: process.env.GATEWAY_API_SECRET,
+});
+const result = await gateway.checkPayment(savedDepositAddress);</pre>
+    </div>
+  
+    </div>
+  
+        
+    <div class="doc-card">
+      <div class="section-title">
+        <h2>Python</h2>
+        
+      </div>
+      <p>For Django, Flask, FastAPI, or a worker.</p>
+    <div class="code-box">
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      <pre>import os
+from gateway_client import GatewayClient
+
+gateway = GatewayClient(
+    os.environ['GATEWAY_BASE_URL'],
+    os.environ['GATEWAY_API_KEY'],
+    os.environ['GATEWAY_API_SECRET'],
+)
+result = gateway.check_payment(saved_deposit_address)</pre>
+    </div>
+  
+    </div>
+  
+        
+    <div class="doc-card">
+      <div class="section-title">
+        <h2>Java</h2>
+        
+      </div>
+      <p>For Spring Boot and other Java backends.</p>
+    <div class="code-box">
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      <pre>GatewayClient gateway = new GatewayClient(
+    System.getenv("GATEWAY_BASE_URL"),
+    System.getenv("GATEWAY_API_KEY"),
+    System.getenv("GATEWAY_API_SECRET"));
+JsonNode result = gateway.checkPayment(savedDepositAddress);</pre>
+    </div>
+  
+    </div>
+  
+        
+    <div class="doc-card">
+      <div class="section-title">
+        <h2>Go</h2>
+        
+      </div>
+      <p>Call the client from your server handler or worker.</p>
+    <div class="code-box">
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      <pre>gatewayClient, err := gateway.New(
+    os.Getenv("GATEWAY_BASE_URL"),
+    os.Getenv("GATEWAY_API_KEY"),
+    os.Getenv("GATEWAY_API_SECRET"),
+)
+if err != nil { return err }
+result, err := gatewayClient.CheckPayment(ctx, savedDepositAddress)
+if err != nil { return err }</pre>
+    </div>
+  
+    </div>
+  
+        
+    <div class="doc-card">
+      <div class="section-title">
+        <h2>C# / .NET</h2>
+        
+      </div>
+      <p>For ASP.NET Core and .NET backend services.</p>
+    <div class="code-box">
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+      <pre>var gateway = new MrCripto.GatewayClient(
+    Environment.GetEnvironmentVariable("GATEWAY_BASE_URL"),
+    Environment.GetEnvironmentVariable("GATEWAY_API_KEY"),
+    Environment.GetEnvironmentVariable("GATEWAY_API_SECRET"));
+string json = await gateway.CheckPaymentAsync(savedDepositAddress);</pre>
+    </div>
+  
+    </div>
+  
+
+        
+    <div class="doc-card">
+      <div class="section-title">
+        <h2>Downloads</h2>
+        <span class="tag">Copy and adapt</span>
+      </div>
+      
+          <p>Get the complete clients, setup notes, and additional examples for seven languages and platforms.</p>
+          <div class="download-actions">
+            <a class="primary-btn" href="https://coin24x7.com/docs/downloads/Gateway_Multi_Platform.zip" download>Download all examples</a>
+            <a class="ghost-btn" href="https://coin24x7.com/docs/downloads/Gateway_Client_PHP.zip" download>Download PHP client</a>
+          </div>
+          <p class="download-note">Examples require server-side setup. Follow the README in the package and test with your gateway environment before enabling live actions.</p>
+        
+    </div>
+  
+      </div>
+    </section>
+    </main>
+  </div>
+
+  <script src="docs-ui.js"></script>
+</body>
+
+</html>
