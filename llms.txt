@@ -1,0 +1,22 @@
+# Coin24x7 Cripto Gateway
+
+Official docs: https://coin24x7.com/docs/
+GitHub: https://github.com/mrlijo4u/coin-24x7-Cripto-Gateway
+API base described in existing docs: https://coin24x7.com/api/v1/
+Network described: USDT BEP20
+Authentication described: X-API-KEY + X-SIGNATURE (HMAC-SHA256)
+
+## API reference
+- docs/intro.md
+- docs/auth.md
+- docs/wallet.md
+- docs/status.md
+- docs/errors.md
+- docs/create.md
+- docs/check.md
+- docs/withdraw.md
+- docs/withdraw-report.md
+- docs/webhook.md
+- docs/examples.md
+
+These documents are transcribed from the provided website, not independently verified against the deployed backend. Never invent routes, signing inputs, or balance behavior.
